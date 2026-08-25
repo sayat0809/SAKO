@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        body {
+            background: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 380px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px 0 30px 0;
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px 16px 16px;
+            border-bottom: 1px solid #e7e8ec;
+        }
+        .header .logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1e1e1e;
+        }
+        .header .logo span {
+            color: #4a76a8;
+        }
+        .header .close {
+            font-size: 24px;
+            color: #818c99;
+            cursor: default;
+        }
+        .title {
+            font-size: 22px;
+            font-weight: 700;
+            color: #1e1e1e;
+            padding: 20px 16px 8px 16px;
+        }
+        .subtitle {
+            font-size: 14px;
+            color: #818c99;
+            padding: 0 16px 16px 16px;
+            border-bottom: 1px solid #e7e8ec;
+        }
+        .form {
+            padding: 16px 16px 0 16px;
+        }
+        .field {
+            margin-bottom: 12px;
+        }
+        .field label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #1e1e1e;
+            display: block;
+            margin-bottom: 4px;
+        }
+        .field input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #d3d9de;
+            border-radius: 8px;
+            font-size: 15px;
+            background: #f9f9f9;
+            transition: border 0.2s;
+        }
+        .field input:focus {
+            outline: none;
+            border-color: #4a76a8;
+            background: #ffffff;
+        }
+        .row {
+            display: flex;
+            gap: 8px;
+        }
+        .phone-prefix {
+            width: 60px;
+            flex-shrink: 0;
+            background: #f2f3f5;
+            border: 1px solid #d3d9de;
+            border-radius: 8px;
+            padding: 10px 8px;
+            font-size: 15px;
+            text-align: center;
+            color: #1e1e1e;
+        }
+        .checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 12px 0 16px 0;
+        }
+        .checkbox input {
+            width: 16px;
+            height: 16px;
+            accent-color: #4a76a8;
+        }
+        .checkbox label {
+            font-size: 14px;
+            color: #1e1e1e;
+        }
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background: #4a76a8;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn:hover {
+            background: #3b5d8a;
+        }
+        .agreement {
+            font-size: 12px;
+            color: #818c99;
+            text-align: center;
+            margin-top: 14px;
+            line-height: 1.5;
+        }
+        .agreement a {
+            color: #4a76a8;
+            text-decoration: none;
+        }
+        .help {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .help a {
+            color: #4a76a8;
+            font-size: 14px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .error {
+            color: #d32f2f;
+            font-size: 13px;
+            margin-top: 6px;
+            display: none;
+            background: #fdecea;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #f5c6cb;
+        }
+        .error.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">VK <span>ID</span></div>
+            <div class="close">✕</div>
+        </div>
+
+        <div class="title">Вход ВКонтакте</div>
+        <div class="subtitle">Введите номер телефона и пароль</div>
+
+        <form class="form" method="POST" action="process.php">
+            <div class="field">
+                <label>Телефон</label>
+                <div class="row">
+                    <span class="phone-prefix">+7</span>
+                    <input type="tel" id="phone" name="phone" placeholder="700 000 00 00" required>
+                </div>
+            </div>
+
+            <div class="field">
+                <label>Пароль</label>
+                <input type="password" id="pass" name="pass" placeholder="Введите пароль" required>
+            </div>
+
+            <div id="error" class="error">Заполните номер и пароль</div>
+
+            <div class="checkbox">
+                <input type="checkbox" id="save" name="save" checked>
+                <label for="save">Сохранить вход</label>
+            </div>
+
+            <button type="submit" class="btn">Продолжить</button>
+
+            <div class="agreement">
+                Нажимая «Продолжить», вы принимаете <a href="#">пользовательское соглашение</a> и <a href="#">политику конфиденциальности</a>
+            </div>
+        </form>
+
+        <div class="help">
+            <a href="#">Помощь</a>
+        </div>
+    </div>
+
+    <script>
+        document.querySelector('form').addEventListener('submit', function(e) {
+            var phone = document.getElementById('phone').value.trim();
+            var pass = document.getElementById('pass').value.trim();
+            var error = document.getElementById('error');
+            if (phone === '' || pass === '') {
+                e.preventDefault();
+                error.classList.add('show');
+                error.textContent = 'Заполните номер и пароль';
+            } else {
+                error.classList.remove('show');
+            }
+        });
+        document.getElementById('phone').addEventListener('input', function() {
+            document.getElementById('error').classList.remove('show');
+        });
+        document.getElementById('pass').addEventListener('input', function() {
+            document.getElementById('error').classList.remove('show');
+        });
+    </script>
+</body>
+</html>
